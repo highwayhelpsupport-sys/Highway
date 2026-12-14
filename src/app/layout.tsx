@@ -1,26 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FloatingEmergencyControls } from "@/components/FloatingEmergencyControls";
 
-const inter = Inter({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
-const poppins = Poppins({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["600", "700", "800", "900"],
-  variable: "--font-poppins",
+  weight: ["500", "600", "700"],
+  variable: "--font-space",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0a182e",
+  themeColor: "#0b0f17",
   width: "device-width",
   initialScale: 1,
 };
@@ -105,8 +106,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" className={`${inter.variable} ${poppins.variable}`}>
-      <body className="min-h-screen flex flex-col bg-white text-[#0b1626] antialiased">
+    <html lang="en-IN" className={`${jakarta.variable} ${spaceGrotesk.variable}`}>
+      <body className="min-h-screen flex flex-col bg-white text-[#0b0f17] antialiased selection:bg-[#ff5a00]/15 selection:text-[#ff5a00]">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -54,7 +54,7 @@ export function EmergencyBookingForm({
   const detectLocation = () => {
     setLocError("");
     if (typeof navigator === "undefined" || !navigator.geolocation) {
-      setLocError("GPS not supported in this browser. Please type highway/landmark.");
+      setLocError("GPS unavailable — please type highway or nearest landmark.");
       return;
     }
     setLocating(true);
@@ -73,7 +73,7 @@ export function EmergencyBookingForm({
       },
       () => {
         setLocError(
-          "Location permission denied. Type your highway, city, or nearest toll plaza."
+          "Location access blocked — enter your city, highway, or nearest toll."
         );
         setLocating(false);
       },
@@ -83,9 +83,9 @@ export function EmergencyBookingForm({
 
   const buildWhatsAppSummary = () => {
     const lines = [
-      "🚨 *URGENT HIGHWAYHELP SOS DISPATCH*",
+      "🚨 *HIGHWAYHELP LIVE DISPATCH REQUEST*",
       `• *Name:* ${name || "Driver"}`,
-      `• *Phone:* ${phone || "Not entered"}`,
+      `• *Phone:* ${phone || "Not provided"}`,
       `• *Service:* ${serviceRequired}`,
       `• *Vehicle:* ${vehicleType}`,
       `• *Location:* ${location || "Will share pin"}`,
@@ -114,7 +114,8 @@ export function EmergencyBookingForm({
       });
       const data = await res.json();
       setTicket({
-        ticketId: data.ticketId || `HH-${Math.floor(100000 + Math.random() * 900000)}`,
+        ticketId:
+          data.ticketId || `HH-${Math.floor(100000 + Math.random() * 900000)}`,
         whatsappUrl: buildWhatsAppSummary(),
       });
     } catch {
@@ -129,19 +130,20 @@ export function EmergencyBookingForm({
 
   if (ticket) {
     return (
-      <div className="rounded-2xl border-2 border-emerald-500/40 bg-emerald-50/70 p-6 text-center space-y-4">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-white shadow-lg">
+      <div className="rounded-[28px] border border-emerald-200 bg-emerald-50/70 p-7 text-center space-y-4">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#10b981] text-white shadow-lg">
           <CheckCircle2 className="h-8 w-8" />
         </div>
         <div>
-          <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-800">
-            DISPATCH TICKET #{ticket.ticketId}
+          <span className="inline-block rounded-full bg-white px-3.5 py-1 text-xs font-extrabold text-emerald-700 border border-emerald-200">
+            DISPATCH ID #{ticket.ticketId}
           </span>
-          <h3 className="mt-2 text-xl font-extrabold text-[#0a182e]">
-            SOS Request Logged! Confirm Instant Dispatch
+          <h3 className="mt-2.5 text-xl font-bold text-[#0b0f17]">
+            Rescue Ticket Created!
           </h3>
           <p className="mt-1 text-sm text-slate-600">
-            For the fastest 15-minute arrival, tap below to send your pre-filled GPS dispatch directly to our live Highway Control Room on WhatsApp or Call now.
+            Send your locked GPS summary directly to our live control room on
+            WhatsApp or tap Call for instant 15-minute assignment.
           </p>
         </div>
 
@@ -150,16 +152,16 @@ export function EmergencyBookingForm({
             href={ticket.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#22c55e] px-4 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-[#16a34a] transition"
+            className="flex items-center justify-center gap-2 rounded-2xl bg-[#10b981] hover:bg-[#059669] px-4 py-3.5 text-sm font-bold text-white transition"
           >
-            <MessageCircle className="h-5 w-5" />
+            <MessageCircle className="h-4 w-4 fill-current" />
             <span>Send GPS on WhatsApp</span>
           </a>
           <a
             href={siteConfig.phoneHref}
-            className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#e6172a] to-[#ff6b00] px-4 py-3.5 text-sm font-extrabold text-white shadow-md hover:brightness-110 transition"
+            className="flex items-center justify-center gap-2 rounded-2xl bg-[#ff5a00] hover:bg-[#e65000] px-4 py-3.5 text-sm font-bold text-white transition"
           >
-            <Phone className="h-5 w-5 fill-current" />
+            <Phone className="h-4 w-4 fill-current" />
             <span>Call {siteConfig.phoneDisplay}</span>
           </a>
         </div>
@@ -167,9 +169,9 @@ export function EmergencyBookingForm({
         <button
           type="button"
           onClick={() => setTicket(null)}
-          className="text-xs font-semibold text-slate-500 underline hover:text-[#0a182e]"
+          className="text-xs font-semibold text-slate-500 underline hover:text-[#0b0f17] cursor-pointer"
         >
-          Submit another request
+          Log another vehicle request
         </button>
       </div>
     );
@@ -178,23 +180,21 @@ export function EmergencyBookingForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className={`rounded-2xl bg-white border border-slate-200 shadow-xl overflow-hidden ${
-        compact ? "" : ""
-      }`}
+      className="rounded-[28px] bg-white border border-slate-200/90 shadow-[0_24px_60px_-20px_rgba(11,15,23,0.12)] overflow-hidden"
     >
-      <div className="hazard-stripe-red h-2 w-full" />
-      <div className={compact ? "p-5 space-y-3.5" : "p-6 sm:p-7 space-y-4"}>
-        <div className="flex items-center justify-between gap-2">
+      <div className={compact ? "p-5 sm:p-6 space-y-3.5" : "p-6 sm:p-8 space-y-4"}>
+        <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
           <div>
-            <p className="text-[11px] font-extrabold uppercase tracking-widest text-[#e6172a]">
-              Instant Pan-India Dispatch
+            <p className="text-[11px] font-bold uppercase tracking-widest text-[#ff5a00]">
+              Live Pan-India Dispatch
             </p>
-            <h3 className="text-lg sm:text-xl font-extrabold text-[#0a182e]">
-              Request 24×7 Roadside Assistance
+            <h3 className="text-lg sm:text-xl font-bold text-[#0b0f17]">
+              Request Instant Roadside Rescue
             </h3>
           </div>
-          <span className="shrink-0 rounded-lg bg-amber-100 px-2.5 py-1 text-[11px] font-extrabold text-[#0a182e]">
-            ETA 15 MIN
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 px-3 py-1 text-[11px] font-bold text-emerald-700 shrink-0">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            15 Min ETA
           </span>
         </div>
 
@@ -202,9 +202,9 @@ export function EmergencyBookingForm({
           <div>
             <label
               htmlFor="hh-name"
-              className="block text-xs font-bold text-slate-700 mb-1"
+              className="block text-xs font-bold text-slate-700 mb-1.5"
             >
-              Full Name *
+              Your Name *
             </label>
             <input
               id="hh-name"
@@ -212,15 +212,15 @@ export function EmergencyBookingForm({
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g., Rahul Sharma"
-              className="w-full rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-[#0a182e] focus:border-[#ff6b00] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/20"
+              placeholder="Rahul Sharma"
+              className="w-full rounded-2xl border border-slate-200 bg-[#f4f6fa] px-4 py-2.5 text-sm text-[#0b0f17] focus:border-[#ff5a00] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ff5a00]/20"
             />
           </div>
 
           <div>
             <label
               htmlFor="hh-phone"
-              className="block text-xs font-bold text-slate-700 mb-1"
+              className="block text-xs font-bold text-slate-700 mb-1.5"
             >
               Mobile Number *
             </label>
@@ -231,53 +231,53 @@ export function EmergencyBookingForm({
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+91 98XXX XXXXX"
-              className="w-full rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-[#0a182e] focus:border-[#ff6b00] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/20"
+              className="w-full rounded-2xl border border-slate-200 bg-[#f4f6fa] px-4 py-2.5 text-sm text-[#0b0f17] focus:border-[#ff5a00] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ff5a00]/20"
             />
           </div>
         </div>
 
         <div>
-          <div className="flex items-center justify-between mb-1">
+          <div className="flex items-center justify-between mb-1.5">
             <label
               htmlFor="hh-location"
               className="block text-xs font-bold text-slate-700"
             >
-              Exact Location / Highway / Toll Landmark *
+              Highway / City / Toll Landmark *
             </label>
             <button
               type="button"
               onClick={detectLocation}
               disabled={locating}
-              className="inline-flex items-center gap-1 rounded-full bg-[#0a182e] px-2.5 py-1 text-[11px] font-bold text-[#ffc20e] hover:bg-[#17345e] transition disabled:opacity-60"
+              className="inline-flex items-center gap-1 rounded-full bg-[#0b0f17] hover:bg-[#ff5a00] px-3 py-1 text-[11px] font-bold text-white transition cursor-pointer disabled:opacity-60"
             >
               {locating ? (
                 <Loader2 className="h-3 w-3 animate-spin" />
               ) : (
-                <Crosshair className="h-3 w-3" />
+                <Crosshair className="h-3 w-3 text-[#ffb800]" />
               )}
-              <span>{locating ? "Detecting GPS..." : "Auto-Detect GPS"}</span>
+              <span>{locating ? "Detecting..." : "Auto-GPS Pin"}</span>
             </button>
           </div>
           <div className="relative">
-            <MapPin className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#ff6b00]" />
+            <MapPin className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#ff5a00]" />
             <input
               id="hh-location"
               type="text"
               required
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              placeholder="e.g., NH-48 near Manesar Toll, or Cyber City Gurgaon"
-              className="w-full rounded-xl border border-slate-300 bg-slate-50/60 pl-9 pr-3.5 py-2.5 text-sm text-[#0a182e] focus:border-[#ff6b00] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/20"
+              placeholder="e.g., NH-48 Manesar Toll, or Cyber City Gurgaon"
+              className="w-full rounded-2xl border border-slate-200 bg-[#f4f6fa] pl-10 pr-4 py-2.5 text-sm text-[#0b0f17] focus:border-[#ff5a00] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#ff5a00]/20"
             />
           </div>
           {locError && (
-            <p className="mt-1 text-[11px] font-medium text-[#e6172a]">
+            <p className="mt-1 text-[11px] font-medium text-[#ff5a00]">
               {locError}
             </p>
           )}
           {gpsLink && (
             <p className="mt-1 text-[11px] font-semibold text-emerald-700">
-              ✓ Live GPS Coordinates locked &amp; ready to share with nearest unit.
+              ✓ Live GPS Coordinates locked &amp; ready for dispatch.
             </p>
           )}
         </div>
@@ -286,15 +286,15 @@ export function EmergencyBookingForm({
           <div>
             <label
               htmlFor="hh-vehicle"
-              className="block text-xs font-bold text-slate-700 mb-1"
+              className="block text-xs font-bold text-slate-700 mb-1.5"
             >
-              Vehicle Type *
+              Vehicle Category *
             </label>
             <select
               id="hh-vehicle"
               value={vehicleType}
               onChange={(e) => setVehicleType(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-slate-50/60 px-3 py-2.5 text-sm text-[#0a182e] focus:border-[#ff6b00] focus:bg-white focus:outline-none"
+              className="w-full rounded-2xl border border-slate-200 bg-[#f4f6fa] px-3.5 py-2.5 text-sm text-[#0b0f17] focus:border-[#ff5a00] focus:bg-white focus:outline-none"
             >
               {vehicleTypes.map((vt) => (
                 <option key={vt} value={vt}>
@@ -307,15 +307,15 @@ export function EmergencyBookingForm({
           <div>
             <label
               htmlFor="hh-service"
-              className="block text-xs font-bold text-slate-700 mb-1"
+              className="block text-xs font-bold text-slate-700 mb-1.5"
             >
-              Service Required *
+              Emergency Service *
             </label>
             <select
               id="hh-service"
               value={serviceRequired}
               onChange={(e) => setServiceRequired(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 bg-slate-50/60 px-3 py-2.5 text-sm text-[#0a182e] focus:border-[#ff6b00] focus:bg-white focus:outline-none"
+              className="w-full rounded-2xl border border-slate-200 bg-[#f4f6fa] px-3.5 py-2.5 text-sm text-[#0b0f17] focus:border-[#ff5a00] focus:bg-white focus:outline-none"
             >
               {services.map((s) => (
                 <option key={s.slug} value={s.shortTitle}>
@@ -330,17 +330,17 @@ export function EmergencyBookingForm({
           <div>
             <label
               htmlFor="hh-notes"
-              className="block text-xs font-bold text-slate-700 mb-1"
+              className="block text-xs font-bold text-slate-700 mb-1.5"
             >
-              Additional Details (Optional)
+              Extra Info (Optional)
             </label>
             <input
               id="hh-notes"
               type="text"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="Car model, automatic/manual, basement parking height, etc."
-              className="w-full rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-[#0a182e] focus:border-[#ff6b00] focus:bg-white focus:outline-none"
+              placeholder="Car model, automatic/manual, basement parking, etc."
+              className="w-full rounded-2xl border border-slate-200 bg-[#f4f6fa] px-4 py-2.5 text-sm text-[#0b0f17] focus:border-[#ff5a00] focus:bg-white focus:outline-none"
             />
           </div>
         )}
@@ -349,30 +349,30 @@ export function EmergencyBookingForm({
           <button
             type="submit"
             disabled={submitting}
-            className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#e6172a] to-[#ff6b00] px-4 py-3.5 text-sm font-extrabold text-white shadow-lg hover:brightness-110 transition disabled:opacity-70 cursor-pointer"
+            className="flex items-center justify-center gap-2 rounded-2xl bg-[#0b0f17] hover:bg-[#ff5a00] px-4 py-3.5 text-sm font-bold text-white shadow-md transition disabled:opacity-70 cursor-pointer"
           >
             {submitting ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
               <Phone className="h-4 w-4 fill-current" />
             )}
-            <span>{submitting ? "Dispatching..." : "Request Instant Callback"}</span>
+            <span>{submitting ? "Dispatching..." : "Request Callback"}</span>
           </button>
 
           <a
             href={buildWhatsAppSummary()}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#22c55e] px-4 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-[#16a34a] transition"
+            className="flex items-center justify-center gap-2 rounded-2xl bg-[#10b981] hover:bg-[#059669] px-4 py-3.5 text-sm font-bold text-white transition"
           >
             <MessageCircle className="h-4 w-4 fill-current" />
-            <span>Direct WhatsApp SOS</span>
+            <span>Direct WhatsApp</span>
           </a>
         </div>
 
         <p className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
           <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-          <span>Upfront quote before dispatch · Pay via UPI, Card, Cash or Insurance</span>
+          <span>Upfront quote before dispatch · UPI, Card, Cash &amp; GST Bill</span>
         </p>
       </div>
     </form>

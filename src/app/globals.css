@@ -1,19 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --navy-950: #061121;
-  --navy-900: #0a182e;
-  --navy-800: #0f2342;
-  --navy-700: #17345e;
-  --crimson: #e6172a;
-  --crimson-dark: #b80f1f;
-  --highway-orange: #ff6b00;
-  --highway-amber: #ffc20e;
-  --paper: #f5f0e6;
-  --paper-card: #fcfaf5;
-  --paper-border: #e5dcc9;
-  --whatsapp: #22c55e;
-  --whatsapp-dark: #16a34a;
+  --surface-canvas: #ffffff;
+  --surface-mist: #f4f6fa;
+  --surface-obsidian: #0b0f17;
+  --surface-carbon: #131a26;
+  --ink-primary: #0b0f17;
+  --ink-muted: #526075;
+  --signal-orange: #ff5a00;
+  --solar-amber: #ffb800;
+  --cobalt-deep: #0d2448;
+  --telemetry-green: #10b981;
 }
 
 @layer base {
@@ -22,103 +19,56 @@
   }
 
   body {
-    background-color: #ffffff;
-    color: #0b1626;
-    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: var(--font-poppins), var(--font-inter), system-ui, sans-serif;
-    letter-spacing: -0.02em;
+    font-family: var(--font-space), var(--font-jakarta), system-ui, sans-serif;
+    letter-spacing: -0.03em;
   }
 }
 
-/* Signature industrial hazard stripes inspired by Omzee & HighwayHelp logo */
-.hazard-stripe-amber {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    #ffc20e,
-    #ffc20e 12px,
-    #0a182e 12px,
-    #0a182e 24px
-  );
+/* Subtle architectural highway dot-grid texture */
+.bg-telemetry-grid {
+  background-image: radial-gradient(rgba(13, 36, 72, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
-.hazard-stripe-red {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    #e6172a,
-    #e6172a 12px,
-    #0a182e 12px,
-    #0a182e 24px
-  );
+.bg-dark-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
 }
 
-.hazard-stripe-orange {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    #ff6b00,
-    #ff6b00 12px,
-    #0a182e 12px,
-    #0a182e 24px
-  );
-}
-
-@keyframes marquee {
-  0% {
-    transform: translateX(0%);
-  }
+@keyframes subtle-pulse {
+  0%,
   100% {
-    transform: translateX(-50%);
+    box-shadow: 0 0 0 0 rgba(255, 90, 0, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(255, 90, 0, 0);
   }
 }
 
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 32s linear infinite;
+.signal-pulse {
+  animation: subtle-pulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-.animate-marquee:hover {
-  animation-play-state: paused;
+/* Glassmorphism surfaces */
+.glass-light {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
-@keyframes pulse-ring {
-  0% {
-    box-shadow: 0 0 0 0 rgba(230, 23, 42, 0.55);
-  }
-  70% {
-    box-shadow: 0 0 0 14px rgba(230, 23, 42, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(230, 23, 42, 0);
-  }
-}
-
-.pulse-emergency {
-  animation: pulse-ring 2.2s infinite;
-}
-
-/* Eyebrow label style from Omzee */
-.eyebrow-dash {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-.eyebrow-dash::before {
-  content: "";
-  display: inline-block;
-  width: 24px;
-  height: 3px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #e6172a, #ff6b00);
+.glass-dark {
+  background: rgba(11, 15, 23, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }

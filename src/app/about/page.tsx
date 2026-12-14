@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { CheckCircle2, ShieldCheck, Truck, Users, Globe } from "lucide-react";
-import { siteConfig } from "@/config/site";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { EmergencyBanner } from "@/components/EmergencyBanner";
@@ -24,29 +23,31 @@ export default function AboutPage() {
         ])}
       />
 
-      <section className="bg-[#0a182e] text-white py-14 sm:py-18">
+      <section className="bg-white bg-telemetry-grid pt-10 pb-14 border-b border-slate-200/80">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav className="text-xs font-semibold text-slate-400 mb-4">
-            <Link href="/" className="hover:text-white">
+          <nav className="text-xs font-semibold text-slate-500 mb-4">
+            <Link href="/" className="hover:text-[#0b0f17]">
               Home
             </Link>{" "}
-            / <span className="text-[#ffc20e]">About HighwayHelp</span>
+            / <span className="text-[#ff5a00]">About HighwayHelp</span>
           </nav>
-          <p className="eyebrow-dash text-[#ffc20e]">OUR MISSION &amp; FLEET</p>
-          <h1 className="mt-2 text-3xl sm:text-5xl font-black text-white max-w-3xl">
+          <span className="inline-block rounded-full bg-[#ff5a00]/10 px-3 py-1 text-xs font-bold text-[#ff5a00] mb-3">
+            Our Mission &amp; Fleet
+          </span>
+          <h1 className="text-3xl sm:text-5xl font-bold text-[#0b0f17] max-w-3xl tracking-tight">
             No Indian Driver Should Ever Feel Helpless on a Highway
           </h1>
-          <p className="mt-4 max-w-2xl text-slate-300 text-base sm:text-lg">
-            HighwayHelp was created to replace slow, opaque breakdown towing
-            with instant 15–25 minute GPS-tracked roadside assistance across
-            every major Indian city and National Highway.
+          <p className="mt-4 max-w-2xl text-slate-600 text-base sm:text-lg">
+            HighwayHelp was created to replace slow, opaque towing with instant
+            15–25 minute GPS-tracked roadside assistance across every major
+            Indian city and National Highway.
           </p>
         </div>
       </section>
 
-      <section className="bg-white py-16">
+      <section className="bg-[#f4f6fa] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 relative h-80 sm:h-[420px] rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
+          <div className="lg:col-span-6 relative h-80 sm:h-[420px] rounded-[32px] overflow-hidden shadow-xl border border-slate-200">
             <Image
               src="/images/hero-highway-rescue.jpg"
               alt="HighwayHelp Pan-India Flatbed Towing Fleet on an Indian Expressway"
@@ -56,7 +57,7 @@ export default function AboutPage() {
             />
           </div>
           <div className="lg:col-span-6 space-y-5">
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0a182e]">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0b0f17]">
               1,200+ GPS-Tracked Rescue Units. One Unified Helpline.
             </h2>
             <p className="text-slate-600 leading-relaxed">
@@ -75,7 +76,7 @@ export default function AboutPage() {
                 "Digital UPI/Card payments & GST invoices ready for insurance claims",
               ].map((pt) => (
                 <li key={pt} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#16a34a] mt-0.5" />
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#10b981] mt-0.5" />
                   <span>{pt}</span>
                 </li>
               ))}
@@ -108,10 +109,12 @@ export default function AboutPage() {
           ].map((card) => (
             <div
               key={card.title}
-              className="rounded-3xl bg-[#f5f0e6] border border-[#e5dcc9] p-6"
+              className="rounded-3xl bg-white border border-slate-200/90 p-6 shadow-xs"
             >
-              <card.icon className="h-7 w-7 text-[#e6172a] mb-3" />
-              <h3 className="text-lg font-black text-[#0a182e]">{card.title}</h3>
+              <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#f4f6fa] text-[#ff5a00]">
+                <card.icon className="h-5 w-5" />
+              </div>
+              <h3 className="text-lg font-bold text-[#0b0f17]">{card.title}</h3>
               <p className="mt-1.5 text-sm text-slate-600">{card.desc}</p>
             </div>
           ))}
