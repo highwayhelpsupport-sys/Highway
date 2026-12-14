@@ -2,6 +2,7 @@ import { siteConfig } from "@/config/site";
 import { services, type ServiceItem } from "@/data/services";
 import { locations, type LocationItem } from "@/data/locations";
 import { homeFaqs } from "@/data/content";
+import type { BlogPost } from "@/data/blog";
 
 export function buildHomeJsonLd() {
   return {
@@ -243,5 +244,42 @@ export function buildBreadcrumbJsonLd(items: { name: string; path: string }[]) {
       name: item.name,
       item: `${siteConfig.url}${item.path}`,
     })),
+  };
+}
+
+export function buildArticleJsonLd(post: BlogPost) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: post.seoDescription,
+        datePublished: post.publishedAt,
+        dateModified: post.publishedAt,
+        author: {
+          "@type": "Organization",
+          name: post.author,
+          url: siteConfig.url,
+        },
+        publisher: {
+          "@type": "Organization",
+          name: siteConfig.name,
+          logo: {
+            "@type": "ImageObject",
+            url: `${siteConfig.url}/images/logo.jpg`,
+          },
+        },
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": `${siteConfig.url}/blog/${post.slug}`,
+        },
+      },
+      buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Blog", path: "/blog" },
+        { name: post.title, path: `/blog/${post.slug}` },
+      ]),
+    ],
   };
 }

@@ -20,6 +20,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [locationsOpen, setLocationsOpen] = useState(false);
+  const [companyOpen, setCompanyOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200">
@@ -164,11 +165,57 @@ export function Navbar() {
             RSA Plans
           </Link>
           <Link
-            href="/about"
+            href="/blog"
             className="rounded-lg px-3 py-2 hover:text-slate-950 hover:bg-slate-50 transition"
           >
-            About
+            Blog
           </Link>
+
+          {/* Company Dropdown */}
+          <div
+            className="relative"
+            onMouseEnter={() => setCompanyOpen(true)}
+            onMouseLeave={() => setCompanyOpen(false)}
+          >
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-1 rounded-lg px-3 py-2 hover:text-slate-950 hover:bg-slate-50 transition"
+            >
+              <span>Company</span>
+              <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+            </Link>
+            {companyOpen && (
+              <div className="absolute left-0 top-full pt-2 w-56 z-50">
+                <div className="rounded-xl border border-slate-200 bg-white p-2 shadow-xl space-y-0.5">
+                  <Link
+                    href="/about"
+                    className="block rounded-lg px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-orange-600"
+                  >
+                    About Us
+                  </Link>
+                  <Link
+                    href="/reviews"
+                    className="block rounded-lg px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-orange-600"
+                  >
+                    Customer Reviews (4.9★)
+                  </Link>
+                  <Link
+                    href="/faq"
+                    className="block rounded-lg px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-orange-600"
+                  >
+                    FAQs &amp; Help Center
+                  </Link>
+                  <Link
+                    href="/fleet-corporate"
+                    className="block rounded-lg px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-orange-600"
+                  >
+                    Corporate &amp; Fleet RSA
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+
           <Link
             href="/contact"
             className="rounded-lg px-3 py-2 hover:text-slate-950 hover:bg-slate-50 transition"
@@ -241,7 +288,11 @@ export function Navbar() {
               { href: "/services", label: "All 9 Services" },
               { href: "/locations", label: "Highways & Cities" },
               { href: "/membership", label: "Annual RSA Plans" },
+              { href: "/blog", label: "Highway Safety Blog" },
               { href: "/about", label: "About Us" },
+              { href: "/reviews", label: "Customer Reviews" },
+              { href: "/faq", label: "FAQs & Help Center" },
+              { href: "/fleet-corporate", label: "Corporate & Fleet RSA" },
               { href: "/contact", label: "Contact & Dispatch" },
             ].map((item) => (
               <Link

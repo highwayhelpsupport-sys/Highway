@@ -100,27 +100,73 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* 24x7 Helpline */}
-          <div className="lg:col-span-3 space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
-              24×7 Helpline
-            </h3>
-            <a
-              href={siteConfig.phoneHref}
-              className="flex items-center gap-2.5 rounded-lg bg-orange-600 hover:bg-orange-700 px-4 py-3 text-sm font-semibold text-white transition"
-            >
-              <Phone className="h-4 w-4 fill-current shrink-0" />
-              <span>{siteConfig.phoneDisplay}</span>
-            </a>
-            <a
-              href={siteConfig.getWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2.5 rounded-lg border border-slate-700 hover:border-emerald-500 px-4 py-2.5 text-sm font-medium text-emerald-400 transition"
-            >
-              <MessageCircle className="h-4 w-4 shrink-0" />
-              <span>WhatsApp Live Pin</span>
-            </a>
+          {/* 24x7 Helpline & Company Links */}
+          <div className="lg:col-span-3 space-y-5">
+            <div className="space-y-3">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
+                24×7 Helpline
+              </h3>
+              <a
+                href={siteConfig.phoneHref}
+                className="flex items-center gap-2.5 rounded-lg bg-orange-600 hover:bg-orange-700 px-4 py-3 text-sm font-semibold text-white transition"
+              >
+                <Phone className="h-4 w-4 fill-current shrink-0" />
+                <span>{siteConfig.phoneDisplay}</span>
+              </a>
+              <a
+                href={siteConfig.getWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 rounded-lg border border-slate-700 hover:border-emerald-500 px-4 py-2.5 text-sm font-medium text-emerald-400 transition"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0" />
+                <span>WhatsApp Live Pin</span>
+              </a>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-white mb-2.5">
+                Company
+              </h3>
+              <ul className="grid grid-cols-2 gap-y-2 gap-x-3 text-xs">
+                <li>
+                  <Link href="/about" className="hover:text-white transition">
+                    About Us
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/blog" className="hover:text-white transition">
+                    Safety Blog
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/reviews" className="hover:text-white transition">
+                    Reviews
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/faq" className="hover:text-white transition">
+                    FAQs
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/fleet-corporate"
+                    className="hover:text-white transition"
+                  >
+                    Fleet &amp; B2B
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/membership"
+                    className="hover:text-white transition"
+                  >
+                    RSA Plans
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 

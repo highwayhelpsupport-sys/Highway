@@ -20,6 +20,7 @@ import {
 import { siteConfig } from "@/config/site";
 import { membershipPlans } from "@/data/memberships";
 import { seoLandingPages } from "@/data/seo-landing";
+import { blogPosts } from "@/data/blog";
 import { testimonials, homeFaqs, whyChooseUs } from "@/data/content";
 import { buildHomeJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
@@ -424,10 +425,20 @@ export default function HomePage() {
                 Real Highway &amp; City Rescues
               </h2>
             </div>
-            <div className="inline-flex items-center gap-2 text-sm text-slate-600">
-              <Star className="h-4 w-4 text-amber-500 fill-amber-500" />
-              <strong className="text-slate-900">{siteConfig.googleRating}/5</strong>
-              <span>({siteConfig.reviewCount} verified drivers)</span>
+            <div className="flex items-center gap-4">
+              <div className="inline-flex items-center gap-2 text-sm text-slate-600">
+                <Star className="h-4 w-4 text-amber-500 fill-amber-500" />
+                <strong className="text-slate-900">
+                  {siteConfig.googleRating}/5
+                </strong>
+                <span>({siteConfig.reviewCount} verified drivers)</span>
+              </div>
+              <Link
+                href="/reviews"
+                className="text-sm font-semibold text-orange-600 hover:text-orange-700"
+              >
+                All reviews →
+              </Link>
             </div>
           </div>
 
@@ -545,7 +556,14 @@ export default function HomePage() {
                 >
                   {siteConfig.phoneDisplay}
                 </a>{" "}
-                anytime for a quick quote.
+                or visit our{" "}
+                <Link
+                  href="/faq"
+                  className="font-semibold text-orange-600 hover:underline"
+                >
+                  full FAQ center
+                </Link>
+                .
               </p>
             </div>
             <div className="lg:col-span-8">
@@ -573,7 +591,61 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 11. SUBTLE 35% BG IMAGE EMERGENCY BANNER */}
+      {/* 11. HIGHWAY SAFETY BLOG PREVIEW */}
+      <section className="bg-slate-50 py-16 border-t border-slate-200">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-orange-600">
+                Highway Safety Blog
+              </p>
+              <h2 className="mt-1.5 text-2xl sm:text-3xl font-extrabold text-slate-900">
+                Latest Roadside &amp; Expressway Guides
+              </h2>
+            </div>
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 hover:text-orange-600 transition shrink-0"
+            >
+              <span>Read all articles</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {blogPosts.slice(0, 3).map((post) => (
+              <article
+                key={post.slug}
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 hover:border-slate-300 hover:shadow-sm transition"
+              >
+                <div>
+                  <div className="flex items-center justify-between text-xs mb-3">
+                    <span className="font-semibold text-orange-600">
+                      {post.category}
+                    </span>
+                    <span className="text-slate-400">{post.readTime}</span>
+                  </div>
+                  <h3 className="text-base font-bold text-slate-900 group-hover:text-orange-600 transition leading-snug">
+                    <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-600 line-clamp-2">
+                    {post.excerpt}
+                  </p>
+                </div>
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="mt-4 pt-3 border-t border-slate-100 inline-flex items-center gap-1 text-xs font-semibold text-slate-900 group-hover:text-orange-600"
+                >
+                  <span>Read guide</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 12. SUBTLE 35% BG IMAGE EMERGENCY BANNER */}
       <EmergencyBanner />
     </>
   );

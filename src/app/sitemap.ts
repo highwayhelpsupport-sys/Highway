@@ -3,6 +3,7 @@ import { siteConfig } from "@/config/site";
 import { services } from "@/data/services";
 import { locations } from "@/data/locations";
 import { seoLandingPages } from "@/data/seo-landing";
+import { blogPosts } from "@/data/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -33,10 +34,34 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${siteConfig.url}/blog`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.88,
+    },
+    {
       url: `${siteConfig.url}/about`,
       lastModified: now,
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.82,
+    },
+    {
+      url: `${siteConfig.url}/reviews`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.82,
+    },
+    {
+      url: `${siteConfig.url}/faq`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: `${siteConfig.url}/fleet-corporate`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.82,
     },
     {
       url: `${siteConfig.url}/contact`,
@@ -85,10 +110,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
+    url: `${siteConfig.url}/blog/${post.slug}`,
+    lastModified: new Date(post.publishedAt),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
   return [
     ...staticRoutes,
     ...serviceRoutes,
     ...locationRoutes,
     ...seoLandingRoutes,
+    ...blogRoutes,
   ];
 }
