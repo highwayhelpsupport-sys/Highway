@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Minus } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 export function FaqAccordion({
   items,
@@ -15,32 +15,24 @@ export function FaqAccordion({
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
-          <div key={item.question} className="py-1">
+          <div key={item.question}>
             <button
               type="button"
               onClick={() => setOpenIndex(isOpen ? null : idx)}
               aria-expanded={isOpen}
               className="flex w-full items-center justify-between gap-4 py-4 text-left cursor-pointer group"
             >
-              <span className="text-sm sm:text-base font-bold text-[#0b0f17] group-hover:text-[#ff5a00] transition">
+              <span className="text-sm sm:text-base font-semibold text-slate-900 group-hover:text-orange-600 transition">
                 {item.question}
               </span>
-              <span
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition ${
-                  isOpen
-                    ? "bg-[#0b0f17] border-[#0b0f17] text-white"
-                    : "bg-white border-slate-200 text-slate-600 group-hover:border-[#ff5a00]"
+              <ChevronDown
+                className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${
+                  isOpen ? "rotate-180 text-orange-600" : ""
                 }`}
-              >
-                {isOpen ? (
-                  <Minus className="h-4 w-4" />
-                ) : (
-                  <Plus className="h-4 w-4" />
-                )}
-              </span>
+              />
             </button>
             {isOpen && (
-              <div className="pb-5 pr-10 text-sm leading-relaxed text-slate-600">
+              <div className="pb-4 pr-6 text-sm leading-relaxed text-slate-600">
                 {item.answer}
               </div>
             )}

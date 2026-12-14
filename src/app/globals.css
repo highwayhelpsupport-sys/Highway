@@ -1,16 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --surface-canvas: #ffffff;
-  --surface-mist: #f4f6fa;
-  --surface-obsidian: #0b0f17;
-  --surface-carbon: #131a26;
-  --ink-primary: #0b0f17;
-  --ink-muted: #526075;
-  --signal-orange: #ff5a00;
-  --solar-amber: #ffb800;
-  --cobalt-deep: #0d2448;
-  --telemetry-green: #10b981;
+  --bg-page: #ffffff;
+  --bg-subtle: #f8fafc;
+  --ink-strong: #0f172a;
+  --ink-body: #334155;
+  --ink-muted: #64748b;
+  --border-hairline: #e2e8f0;
+  --brand-orange: #ea580c;
+  --brand-orange-hover: #c2410c;
+  --brand-navy: #0f172a;
 }
 
 @layer base {
@@ -19,9 +18,9 @@
   }
 
   body {
-    background-color: var(--surface-canvas);
-    color: var(--ink-primary);
-    font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--ink-strong);
+    font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -30,45 +29,7 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-space), var(--font-jakarta), system-ui, sans-serif;
-    letter-spacing: -0.03em;
+    font-family: var(--font-manrope), var(--font-dm-sans), system-ui, sans-serif;
+    letter-spacing: -0.025em;
   }
-}
-
-/* Subtle architectural highway dot-grid texture */
-.bg-telemetry-grid {
-  background-image: radial-gradient(rgba(13, 36, 72, 0.09) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.bg-dark-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 26px 26px;
-}
-
-@keyframes subtle-pulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(255, 90, 0, 0.45);
-  }
-  50% {
-    box-shadow: 0 0 0 12px rgba(255, 90, 0, 0);
-  }
-}
-
-.signal-pulse {
-  animation: subtle-pulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-/* Glassmorphism surfaces */
-.glass-light {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-}
-
-.glass-dark {
-  background: rgba(11, 15, 23, 0.84);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
 }

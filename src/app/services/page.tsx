@@ -24,29 +24,28 @@ export default function ServicesIndexPage() {
         ])}
       />
 
-      <section className="bg-white bg-telemetry-grid pt-10 pb-14 border-b border-slate-200/80">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav className="text-xs font-semibold text-slate-500 mb-4">
-            <Link href="/" className="hover:text-[#0b0f17]">
+      <section className="bg-white py-12 sm:py-16 border-b border-slate-200">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <nav className="text-xs font-medium text-slate-500 mb-4">
+            <Link href="/" className="hover:text-slate-900">
               Home
             </Link>{" "}
-            / <span className="text-[#ff5a00]">Services</span>
+            / <span className="text-slate-900">Services</span>
           </nav>
-          <span className="inline-block rounded-full bg-[#ff5a00]/10 px-3 py-1 text-xs font-bold text-[#ff5a00] mb-3">
-            9 Full-Spectrum Emergency Services
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-bold text-[#0b0f17] max-w-3xl tracking-tight">
-            24×7 Pan-India Roadside Assistance &amp; Flatbed Car Towing
+          <p className="text-xs font-semibold uppercase tracking-wider text-orange-600">
+            9 Emergency Services
+          </p>
+          <h1 className="mt-1.5 text-3xl sm:text-4xl font-extrabold text-slate-900 max-w-2xl">
+            24×7 Pan-India Roadside Assistance &amp; Car Towing
           </h1>
-          <p className="mt-4 max-w-2xl text-slate-600 text-base sm:text-lg">
+          <p className="mt-3 max-w-2xl text-slate-600 text-base">
             Every mechanical, electrical, tyre, fuel, lockout, or highway
-            accident scenario covered in 15–25 minutes across 500+ Indian cities
-            and National Highways.
+            recovery service delivered in 15–25 minutes across India.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
               href={siteConfig.phoneHref}
-              className="inline-flex items-center gap-2 rounded-full bg-[#ff5a00] hover:bg-[#e65000] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg transition"
+              className="inline-flex items-center gap-2 rounded-xl bg-orange-600 hover:bg-orange-700 px-5 py-3 text-sm font-semibold text-white transition"
             >
               <Phone className="h-4 w-4 fill-current" />
               <span>Call {siteConfig.phoneDisplay}</span>
@@ -55,17 +54,17 @@ export default function ServicesIndexPage() {
               href={siteConfig.getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#0b0f17] hover:bg-[#10b981] px-6 py-3.5 text-sm font-bold text-white transition"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 hover:border-emerald-600 px-5 py-3 text-sm font-semibold text-slate-800 transition"
             >
-              <MessageCircle className="h-4 w-4" />
-              <span>WhatsApp Live Pin</span>
+              <MessageCircle className="h-4 w-4 text-emerald-600" />
+              <span>WhatsApp Location</span>
             </a>
           </div>
         </div>
       </section>
 
-      <section className="bg-[#f4f6fa] py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-slate-50 py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <ServiceShowcase />
         </div>
       </section>

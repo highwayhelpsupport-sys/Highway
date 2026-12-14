@@ -1,27 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
+import { DM_Sans, Manrope } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FloatingEmergencyControls } from "@/components/FloatingEmergencyControls";
 
-const jakarta = Plus_Jakarta_Sans({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-jakarta",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-space",
+  weight: ["600", "700", "800"],
+  variable: "--font-manrope",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0b0f17",
+  themeColor: "#0f172a",
   width: "device-width",
   initialScale: 1,
 };
@@ -106,8 +106,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" className={`${jakarta.variable} ${spaceGrotesk.variable}`}>
-      <body className="min-h-screen flex flex-col bg-white text-[#0b0f17] antialiased selection:bg-[#ff5a00]/15 selection:text-[#ff5a00]">
+    <html lang="en-IN" className={`${dmSans.variable} ${manrope.variable}`}>
+      <body className="min-h-screen flex flex-col bg-white text-[#0f172a] antialiased selection:bg-orange-100 selection:text-orange-900">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -6,11 +6,9 @@ import {
   MessageCircle,
   Crosshair,
   Loader2,
-  ShieldCheck,
   Clock,
   Truck,
-  CheckCircle2,
-  Sparkles,
+  ShieldCheck,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { services } from "@/data/services";
@@ -19,53 +17,47 @@ import { ServiceIcon } from "@/components/ServiceIcon";
 const quickIssues = [
   {
     slug: "car-towing-service",
-    label: "Flatbed Tow",
-    unit: "Hydraulic Tilt-Bed Tow Truck",
-    eta: "15–22 min",
-    note: "Zero-damage soft-strap flatbed loading",
+    label: "Car Towing",
+    unit: "Flatbed / Wheel-Lift Truck",
+    eta: "15–25 min",
   },
   {
     slug: "battery-jump-start",
-    label: "Dead Battery",
-    unit: "Rapid Battery Booster Van",
-    eta: "12–18 min",
-    note: "ECU surge-safe jump start + alternator test",
+    label: "Battery Jump",
+    unit: "Battery Booster Van",
+    eta: "15 min",
   },
   {
     slug: "flat-tyre-puncture-repair",
     label: "Flat Tyre",
-    unit: "Mobile Tyre & Impact Unit",
-    eta: "14–20 min",
-    note: "Tubeless puncture plug or hydraulic stepney swap",
+    unit: "Mobile Tyre Unit",
+    eta: "15–20 min",
   },
   {
     slug: "emergency-fuel-delivery",
-    label: "Out of Fuel",
-    unit: "Express Fuel Rider / Van",
+    label: "Fuel Delivery",
+    unit: "Petrol / Diesel Rider",
     eta: "15–25 min",
-    note: "5–10L sealed Petrol/Diesel + air-lock bleed",
   },
   {
     slug: "car-key-lockout-service",
-    label: "Key Locked",
-    unit: "Lockout Specialist Unit",
-    eta: "15–22 min",
-    note: "100% scratch-free air-wedge cabin/boot unlock",
+    label: "Key Lockout",
+    unit: "Car Unlock Specialist",
+    eta: "15–25 min",
   },
   {
     slug: "on-spot-car-mechanic",
-    label: "Engine / Repair",
-    unit: "OBD-II Mobile Mechanic Van",
+    label: "Car Mechanic",
+    unit: "OBD-II Mobile Mechanic",
     eta: "15–25 min",
-    note: "Overheating, starter, fuse, belt & fault scan",
   },
 ] as const;
 
 const vehicleClasses = [
-  { id: "hatch-sedan", label: "Hatch / Sedan", tag: "Standard RSA" },
-  { id: "suv", label: "SUV / 4×4", tag: "Heavy-Duty Rig" },
-  { id: "luxury-ev", label: "Luxury / EV", tag: "Zero-Drag Flatbed" },
-  { id: "bike", label: "Bike / Superbike", tag: "Strap-Lock Carrier" },
+  { id: "hatch-sedan", label: "Hatch / Sedan" },
+  { id: "suv", label: "SUV / 4×4" },
+  { id: "luxury-ev", label: "Luxury / EV" },
+  { id: "bike", label: "Two-Wheeler" },
 ] as const;
 
 export function HeroTriageWidget() {
@@ -92,7 +84,7 @@ export function HeroTriageWidget() {
         const lat = pos.coords.latitude.toFixed(5);
         const lng = pos.coords.longitude.toFixed(5);
         setGpsUrl(`https://maps.google.com/?q=${lat},${lng}`);
-        setLocationText(`GPS Locked (${lat}, ${lng})`);
+        setLocationText(`GPS: ${lat}, ${lng}`);
         setLocating(false);
       },
       () => {
@@ -104,47 +96,37 @@ export function HeroTriageWidget() {
 
   const whatsappDispatchUrl = siteConfig.getWhatsAppUrl(
     [
-      "🚨 *HIGHWAYHELP INSTANT TRIAGE DISPATCH*",
-      `• *Emergency:* ${activeIssue.label} (${activeService.shortTitle})`,
-      `• *Vehicle Class:* ${activeVehicle.label} (${activeVehicle.tag})`,
-      `• *Recommended Unit:* ${activeIssue.unit}`,
-      locationText ? `• *Location:* ${locationText}` : "• *Location:* Sharing live pin",
-      gpsUrl ? `• *Google Maps Pin:* ${gpsUrl}` : null,
+      "Hi HighwayHelp, I need urgent roadside assistance:",
+      `• Service: ${activeService.shortTitle}`,
+      `• Vehicle: ${activeVehicle.label}`,
+      locationText ? `• Location: ${locationText}` : "• Location: Sharing live pin",
+      gpsUrl ? `• Map Pin: ${gpsUrl}` : null,
     ]
       .filter(Boolean)
       .join("\n")
   );
 
   return (
-    <div className="rounded-[28px] bg-[#0b0f17] text-white p-5 sm:p-6 shadow-[0_28px_80px_-20px_rgba(11,15,23,0.45)] border border-white/10 relative overflow-hidden">
-      {/* Subtle radial glow */}
-      <div className="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-[#ff5a00]/20 blur-3xl" />
-
-      {/* Header Telemetry Bar */}
-      <div className="relative flex items-center justify-between gap-2 pb-4 border-b border-white/10">
-        <div className="flex items-center gap-2.5">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
-          </span>
-          <div>
-            <p className="text-xs font-bold text-white tracking-tight">
-              Instant Rescue Triage Console
-            </p>
-            <p className="text-[11px] text-slate-400">
-              Select issue → See unit &amp; ETA → Dispatch in 1 tap
-            </p>
-          </div>
+    <div className="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 shadow-lg">
+      <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div>
+          <h2 className="text-base font-bold text-slate-900">
+            Quick Roadside Dispatch
+          </h2>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Select issue &amp; vehicle for fastest arrival
+          </p>
         </div>
-        <span className="rounded-full bg-white/10 border border-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#ffb800]">
-          24×7 Live
+        <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+          24×7 Open
         </span>
       </div>
 
-      {/* Step 1: Select Emergency */}
-      <div className="relative mt-4">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
-          1. What happened?
+      {/* 1. Emergency Type */}
+      <div className="mt-4">
+        <p className="text-xs font-semibold text-slate-700 mb-2">
+          1. Select Service Needed
         </p>
         <div className="grid grid-cols-3 gap-2">
           {quickIssues.map((issue) => {
@@ -155,17 +137,17 @@ export function HeroTriageWidget() {
                 key={issue.slug}
                 type="button"
                 onClick={() => setSelectedSlug(issue.slug)}
-                className={`group flex flex-col items-start gap-1.5 rounded-2xl p-2.5 text-left transition cursor-pointer border ${
+                className={`flex flex-col items-start gap-1.5 rounded-xl border p-2.5 text-left transition cursor-pointer ${
                   active
-                    ? "bg-[#ff5a00] text-white border-[#ff5a00] shadow-lg shadow-[#ff5a00]/25"
-                    : "bg-white/[0.04] text-slate-200 border-white/10 hover:bg-white/[0.09]"
+                    ? "border-orange-600 bg-orange-50/70 text-slate-900"
+                    : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
                 }`}
               >
                 <span
-                  className={`flex h-7 w-7 items-center justify-center rounded-xl ${
+                  className={`flex h-7 w-7 items-center justify-center rounded-lg ${
                     active
-                      ? "bg-white/20 text-white"
-                      : "bg-white/10 text-[#ffb800]"
+                      ? "bg-orange-600 text-white"
+                      : "bg-slate-100 text-slate-700"
                   }`}
                 >
                   <ServiceIcon
@@ -173,7 +155,7 @@ export function HeroTriageWidget() {
                     className="h-4 w-4"
                   />
                 </span>
-                <span className="text-[11px] sm:text-xs font-bold leading-tight">
+                <span className="text-xs font-semibold leading-tight">
                   {issue.label}
                 </span>
               </button>
@@ -182,10 +164,10 @@ export function HeroTriageWidget() {
         </div>
       </div>
 
-      {/* Step 2: Vehicle Type Pills */}
-      <div className="relative mt-4">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-          2. Vehicle Class
+      {/* 2. Vehicle Class */}
+      <div className="mt-4">
+        <p className="text-xs font-semibold text-slate-700 mb-2">
+          2. Vehicle Type
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
           {vehicleClasses.map((vc) => {
@@ -195,10 +177,10 @@ export function HeroTriageWidget() {
                 key={vc.id}
                 type="button"
                 onClick={() => setSelectedVehicle(vc.id)}
-                className={`rounded-xl px-2.5 py-2 text-[11px] font-bold transition cursor-pointer border ${
+                className={`rounded-lg border px-2 py-2 text-xs font-semibold transition cursor-pointer ${
                   active
-                    ? "bg-white text-[#0b0f17] border-white"
-                    : "bg-white/[0.04] text-slate-300 border-white/10 hover:bg-white/[0.08]"
+                    ? "border-slate-900 bg-slate-900 text-white"
+                    : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                 }`}
               >
                 {vc.label}
@@ -208,61 +190,54 @@ export function HeroTriageWidget() {
         </div>
       </div>
 
-      {/* Step 3: Optional 1-Click GPS Pin */}
-      <div className="relative mt-4">
-        <div className="flex items-center gap-2 rounded-2xl bg-white/[0.05] border border-white/10 p-1.5 pl-3.5">
+      {/* 3. Optional Location */}
+      <div className="mt-4">
+        <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 p-1 pl-3 focus-within:border-orange-500 focus-within:bg-white transition">
           <input
             type="text"
             value={locationText}
             onChange={(e) => setLocationText(e.target.value)}
-            placeholder="Highway / City / Toll (or tap GPS)"
+            placeholder="Highway, city or toll plaza (optional)"
             aria-label="Your breakdown location"
-            className="w-full bg-transparent text-xs text-white placeholder:text-slate-400 focus:outline-none"
+            className="w-full bg-transparent text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none"
           />
           <button
             type="button"
             onClick={handleAutoGps}
             disabled={locating}
-            className="shrink-0 inline-flex items-center gap-1 rounded-xl bg-white/10 hover:bg-white/20 px-3 py-2 text-[11px] font-bold text-[#ffb800] transition cursor-pointer"
+            className="shrink-0 inline-flex items-center gap-1 rounded-lg bg-white border border-slate-200 hover:border-slate-400 px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 cursor-pointer transition"
           >
             {locating ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-orange-600" />
             ) : (
-              <Crosshair className="h-3.5 w-3.5" />
+              <Crosshair className="h-3.5 w-3.5 text-orange-600" />
             )}
-            <span>{locating ? "Locating" : "GPS"}</span>
+            <span>{locating ? "..." : "GPS"}</span>
           </button>
         </div>
       </div>
 
-      {/* Live Telemetry Recommendation Output */}
-      <div className="relative mt-4 rounded-2xl bg-gradient-to-br from-white/[0.08] to-white/[0.03] border border-white/10 p-3.5">
-        <div className="flex items-center justify-between gap-2 text-xs">
-          <span className="inline-flex items-center gap-1.5 font-bold text-white">
-            <Truck className="h-4 w-4 text-[#ff5a00]" />
+      {/* Dispatch Summary Line */}
+      <div className="mt-4 flex items-center justify-between gap-2 rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-xs">
+        <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
+          <Truck className="h-4 w-4 text-orange-600 shrink-0" />
+          <span>
             {activeVehicle.id === "luxury-ev"
               ? "Zero-Damage Hydraulic Flatbed"
               : activeIssue.unit}
           </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
-            <Clock className="h-3 w-3" />
-            {activeIssue.eta}
-          </span>
-        </div>
-        <p className="mt-1.5 text-[11px] text-slate-300 flex items-center gap-1.5">
-          <Sparkles className="h-3.5 w-3.5 text-[#ffb800] shrink-0" />
-          <span>
-            {activeIssue.note} ·{" "}
-            <strong className="text-white">{activeVehicle.tag}</strong>
-          </span>
-        </p>
+        </span>
+        <span className="inline-flex items-center gap-1 font-semibold text-emerald-700 shrink-0">
+          <Clock className="h-3.5 w-3.5" />
+          {activeIssue.eta}
+        </span>
       </div>
 
-      {/* Primary Action Buttons */}
-      <div className="relative mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+      {/* Actions */}
+      <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <a
           href={siteConfig.phoneHref}
-          className="signal-pulse flex items-center justify-center gap-2 rounded-2xl bg-[#ff5a00] hover:bg-[#e65000] px-4 py-3.5 text-xs sm:text-sm font-extrabold text-white transition"
+          className="flex items-center justify-center gap-2 rounded-xl bg-orange-600 hover:bg-orange-700 px-4 py-3 text-xs sm:text-sm font-semibold text-white transition"
         >
           <Phone className="h-4 w-4 fill-current" />
           <span>Call {siteConfig.phoneDisplay}</span>
@@ -271,23 +246,17 @@ export function HeroTriageWidget() {
           href={whatsappDispatchUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 rounded-2xl bg-[#10b981] hover:bg-[#059669] px-4 py-3.5 text-xs sm:text-sm font-extrabold text-white transition"
+          className="flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-3 text-xs sm:text-sm font-semibold text-white transition"
         >
-          <MessageCircle className="h-4 w-4 fill-current" />
-          <span>WhatsApp Triage Pin</span>
+          <MessageCircle className="h-4 w-4" />
+          <span>WhatsApp Pin</span>
         </a>
       </div>
 
-      <div className="relative mt-3 flex items-center justify-between text-[11px] text-slate-400">
-        <span className="inline-flex items-center gap-1">
-          <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-          Upfront Fixed Quote
-        </span>
-        <span className="inline-flex items-center gap-1">
-          <CheckCircle2 className="h-3.5 w-3.5 text-[#ffb800]" />
-          No App Needed · GST Bill
-        </span>
-      </div>
+      <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
+        <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+        <span>Upfront quote before dispatch · No hidden highway fees</span>
+      </p>
     </div>
   );
 }

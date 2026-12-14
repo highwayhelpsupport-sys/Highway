@@ -1,54 +1,56 @@
-import { Phone, MessageCircle, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { Phone, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 export function EmergencyBanner({
-  title = "Stranded Right Now? Live Rescue Dispatches in 15 Minutes.",
-  subtitle = "One direct call connects you to 1,200+ GPS-tracked flatbed tow trucks, battery vans, and mobile mechanics across 500+ Indian cities and every major National Highway.",
+  title = "Need Roadside Help Right Now?",
+  subtitle = "Call +91 76689 66708 or share your live location on WhatsApp. Flatbed tow trucks and mobile mechanics reach you in 15–25 minutes across India.",
 }: {
   title?: string;
   subtitle?: string;
 }) {
   return (
-    <section className="px-4 py-12 sm:px-6 lg:px-8 bg-white">
-      <div className="mx-auto max-w-7xl">
-        <div className="relative overflow-hidden rounded-[36px] bg-[#0b0f17] bg-dark-grid text-white px-6 py-12 sm:px-12 sm:py-16 shadow-2xl border border-white/10">
-          {/* Ambient Signal Glow */}
-          <div className="pointer-events-none absolute -top-28 -right-24 h-80 w-80 rounded-full bg-[#ff5a00]/25 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-[#ffb800]/15 blur-3xl" />
+    <section className="relative overflow-hidden bg-slate-900 text-white">
+      {/* Subtle 35% Background Image (minimalist, restrained visual weight) */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/images/service-towing-flatbed.jpg"
+          alt="HighwayHelp 24x7 highway roadside towing background"
+          fill
+          sizes="100vw"
+          className="object-cover object-center opacity-35"
+        />
+        <div className="absolute inset-0 bg-slate-900/75" />
+      </div>
 
-          <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-            <div className="max-w-2xl space-y-3">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/10 px-3.5 py-1 text-xs font-bold text-[#ffb800]">
-                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                24×7×365 Pan-India Highway Control Room
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
-                {title}
-              </h2>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                {subtitle}
-              </p>
-            </div>
+      <div className="relative z-10 mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div className="max-w-xl">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              {title}
+            </h2>
+            <p className="mt-2.5 text-sm sm:text-base text-slate-200 leading-relaxed">
+              {subtitle}
+            </p>
+          </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto shrink-0">
-              <a
-                href={siteConfig.phoneHref}
-                className="signal-pulse inline-flex items-center justify-center gap-2.5 rounded-full bg-[#ff5a00] hover:bg-[#e65000] px-7 py-4 text-sm sm:text-base font-extrabold text-white shadow-xl transition"
-              >
-                <Phone className="h-5 w-5 fill-current" />
-                <span>Call {siteConfig.phoneDisplay}</span>
-              </a>
-              <a
-                href={siteConfig.getWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-slate-100 px-7 py-4 text-sm sm:text-base font-bold text-[#0b0f17] transition"
-              >
-                <MessageCircle className="h-5 w-5 text-[#10b981]" />
-                <span>WhatsApp Pin</span>
-                <ArrowUpRight className="h-4 w-4 opacity-60" />
-              </a>
-            </div>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto shrink-0">
+            <a
+              href={siteConfig.phoneHref}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-600 hover:bg-orange-700 px-6 py-3.5 text-sm font-semibold text-white transition"
+            >
+              <Phone className="h-4 w-4 fill-current" />
+              <span>Call {siteConfig.phoneDisplay}</span>
+            </a>
+            <a
+              href={siteConfig.getWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-slate-100 px-6 py-3.5 text-sm font-semibold text-slate-900 transition"
+            >
+              <MessageCircle className="h-4 w-4 text-emerald-600" />
+              <span>WhatsApp Location</span>
+            </a>
           </div>
         </div>
       </div>

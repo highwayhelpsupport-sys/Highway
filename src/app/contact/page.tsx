@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Phone, MessageCircle, Mail, MapPin, Clock, ArrowUpRight } from "lucide-react";
+import { Phone, MessageCircle, Mail, MapPin, Clock } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
@@ -23,86 +23,77 @@ export default function ContactPage() {
         ])}
       />
 
-      <section className="bg-white bg-telemetry-grid pt-10 pb-14 border-b border-slate-200/80">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav className="text-xs font-semibold text-slate-500 mb-4">
-            <Link href="/" className="hover:text-[#0b0f17]">
+      <section className="bg-white py-12 sm:py-16 border-b border-slate-200">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <nav className="text-xs font-medium text-slate-500 mb-4">
+            <Link href="/" className="hover:text-slate-900">
               Home
             </Link>{" "}
-            / <span className="text-[#ff5a00]">Dispatch Desk &amp; Contact</span>
+            / <span className="text-slate-900">Contact</span>
           </nav>
-          <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-700 mb-3">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            Live 24×7 Highway Control Room
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-bold text-[#0b0f17] tracking-tight">
-            Immediate Roadside Dispatch &amp; Support
+          <p className="text-xs font-semibold uppercase tracking-wider text-orange-600">
+            24×7 Dispatch Desk
+          </p>
+          <h1 className="mt-1.5 text-3xl sm:text-4xl font-extrabold text-slate-900">
+            Contact HighwayHelp
           </h1>
-          <p className="mt-3 max-w-2xl text-slate-600">
-            For the fastest rescue on a highway or city road, dial{" "}
+          <p className="mt-3 max-w-xl text-slate-600 text-base">
+            For the fastest rescue on a highway or city road, call{" "}
             <a
               href={siteConfig.phoneHref}
-              className="font-bold text-[#0b0f17] underline decoration-[#ff5a00] decoration-2 underline-offset-4"
+              className="font-bold text-slate-900 underline"
             >
               {siteConfig.phoneDisplay}
             </a>{" "}
-            directly or lock your live GPS pin below.
+            or submit your location below.
           </p>
         </div>
       </section>
 
-      <section className="bg-[#f4f6fa] py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-5 space-y-4">
+      <section className="bg-slate-50 py-14">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-5 space-y-3.5">
             <a
               href={siteConfig.phoneHref}
-              className="flex items-center justify-between rounded-3xl bg-[#ff5a00] hover:bg-[#e65000] p-5 text-white shadow-lg transition"
+              className="flex items-center gap-3.5 rounded-2xl bg-orange-600 hover:bg-orange-700 p-5 text-white transition"
             >
-              <div className="flex items-center gap-4">
-                <Phone className="h-7 w-7 fill-current shrink-0" />
-                <div>
-                  <p className="text-xs font-bold uppercase opacity-90">
-                    24×7 Emergency Helpline
-                  </p>
-                  <p className="text-2xl font-extrabold">
-                    {siteConfig.phoneDisplay}
-                  </p>
-                </div>
+              <Phone className="h-6 w-6 fill-current shrink-0" />
+              <div>
+                <p className="text-xs opacity-90">24×7 Emergency Helpline</p>
+                <p className="text-xl font-bold">{siteConfig.phoneDisplay}</p>
               </div>
-              <ArrowUpRight className="h-5 w-5" />
             </a>
 
             <a
               href={siteConfig.getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between rounded-3xl bg-[#0b0f17] hover:bg-[#10b981] p-5 text-white shadow-md transition"
+              className="flex items-center gap-3.5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-600 p-5 text-slate-900 transition"
             >
-              <div className="flex items-center gap-4">
-                <MessageCircle className="h-7 w-7 text-[#10b981] shrink-0" />
-                <div>
-                  <p className="text-xs font-bold uppercase text-slate-400">
-                    WhatsApp Live Location SOS
-                  </p>
-                  <p className="text-xl font-bold">{siteConfig.phoneDisplay}</p>
-                </div>
+              <MessageCircle className="h-6 w-6 text-emerald-600 shrink-0" />
+              <div>
+                <p className="text-xs text-slate-500">WhatsApp Live Pin</p>
+                <p className="text-lg font-bold">{siteConfig.phoneDisplay}</p>
               </div>
-              <ArrowUpRight className="h-5 w-5" />
             </a>
 
-            <div className="rounded-3xl bg-white border border-slate-200/90 p-6 space-y-4 text-sm text-slate-700">
+            <div className="rounded-2xl bg-white border border-slate-200 p-5 space-y-4 text-sm text-slate-700">
               <div className="flex items-start gap-3">
-                <Clock className="h-5 w-5 text-[#ff5a00] shrink-0 mt-0.5" />
+                <Clock className="h-4 w-4 text-orange-600 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-[#0b0f17]">Operating Hours</p>
-                  <p>Open 24 Hours × 7 Days × 365 Days (No Holidays)</p>
+                  <p className="font-semibold text-slate-900">Hours</p>
+                  <p className="text-xs text-slate-600">
+                    Open 24 Hours × 7 Days × 365 Days
+                  </p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <MapPin className="h-5 w-5 text-[#ff5a00] shrink-0 mt-0.5" />
+                <MapPin className="h-4 w-4 text-orange-600 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-[#0b0f17]">Central Dispatch Hub</p>
-                  <p>
+                  <p className="font-semibold text-slate-900">
+                    Central Dispatch Hub
+                  </p>
+                  <p className="text-xs text-slate-600">
                     {siteConfig.headquarters.streetAddress},{" "}
                     {siteConfig.headquarters.addressLocality},{" "}
                     {siteConfig.headquarters.addressRegion} –{" "}
@@ -111,14 +102,12 @@ export default function ContactPage() {
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <Mail className="h-5 w-5 text-[#0b0f17] shrink-0 mt-0.5" />
+                <Mail className="h-4 w-4 text-orange-600 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-[#0b0f17]">
-                    Support &amp; B2B Fleet Email
-                  </p>
+                  <p className="font-semibold text-slate-900">Email</p>
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    className="text-[#ff5a00] font-semibold hover:underline"
+                    className="text-xs text-orange-600 hover:underline"
                   >
                     {siteConfig.email}
                   </a>

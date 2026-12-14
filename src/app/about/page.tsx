@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
-import { CheckCircle2, ShieldCheck, Truck, Users, Globe } from "lucide-react";
+import { Check, ShieldCheck, Truck, Users, Globe } from "lucide-react";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { EmergencyBanner } from "@/components/EmergencyBanner";
@@ -23,101 +22,94 @@ export default function AboutPage() {
         ])}
       />
 
-      <section className="bg-white bg-telemetry-grid pt-10 pb-14 border-b border-slate-200/80">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav className="text-xs font-semibold text-slate-500 mb-4">
-            <Link href="/" className="hover:text-[#0b0f17]">
+      <section className="bg-white py-12 sm:py-16 border-b border-slate-200">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <nav className="text-xs font-medium text-slate-500 mb-4">
+            <Link href="/" className="hover:text-slate-900">
               Home
             </Link>{" "}
-            / <span className="text-[#ff5a00]">About HighwayHelp</span>
+            / <span className="text-slate-900">About HighwayHelp</span>
           </nav>
-          <span className="inline-block rounded-full bg-[#ff5a00]/10 px-3 py-1 text-xs font-bold text-[#ff5a00] mb-3">
-            Our Mission &amp; Fleet
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-bold text-[#0b0f17] max-w-3xl tracking-tight">
-            No Indian Driver Should Ever Feel Helpless on a Highway
+          <p className="text-xs font-semibold uppercase tracking-wider text-orange-600">
+            About Us
+          </p>
+          <h1 className="mt-1.5 text-3xl sm:text-4xl font-extrabold text-slate-900 max-w-2xl">
+            Dependable 24×7 Roadside Help Across India&apos;s Cities &amp; Highways
           </h1>
-          <p className="mt-4 max-w-2xl text-slate-600 text-base sm:text-lg">
-            HighwayHelp was created to replace slow, opaque towing with instant
-            15–25 minute GPS-tracked roadside assistance across every major
-            Indian city and National Highway.
+          <p className="mt-3 max-w-2xl text-slate-600 text-base leading-relaxed">
+            HighwayHelp operates a centralized 24×7 dispatch desk backed by
+            1,200+ GPS-tracked flatbed tow trucks, recovery cranes, and verified
+            mobile car mechanics across 500+ Indian cities and major National
+            Highways.
           </p>
         </div>
       </section>
 
-      <section className="bg-[#f4f6fa] py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 relative h-80 sm:h-[420px] rounded-[32px] overflow-hidden shadow-xl border border-slate-200">
-            <Image
-              src="/images/hero-highway-rescue.jpg"
-              alt="HighwayHelp Pan-India Flatbed Towing Fleet on an Indian Expressway"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="lg:col-span-6 space-y-5">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#0b0f17]">
-              1,200+ GPS-Tracked Rescue Units. One Unified Helpline.
+      <section className="bg-slate-50 py-14">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
+          <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 max-w-3xl space-y-4">
+            <h2 className="text-xl font-bold text-slate-900">
+              Built for Real Indian Driving Conditions
             </h2>
-            <p className="text-slate-600 leading-relaxed">
-              From midnight battery failures inside basement garages in Delhi
-              NCR, Gurgaon, Mumbai, or Bengaluru to high-speed tyre bursts on
-              NH-48, Yamuna Expressway, Mumbai–Pune Expressway, or Delhi–Mumbai
-              Expressway, HighwayHelp coordinates the closest certified mechanic
-              or hydraulic flatbed truck directly from our 24×7 central dispatch
-              desk.
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              From midnight dead batteries inside office basements in Delhi NCR,
+              Gurgaon, Mumbai, or Bengaluru to high-speed tyre blowouts on
+              NH-48, Yamuna Expressway, or Mumbai–Pune Expressway, we focus on
+              three essentials: fast arrival, scratch-free vehicle handling, and
+              honest upfront quotes.
             </p>
-            <ul className="space-y-3 text-sm sm:text-base text-slate-700">
+            <ul className="space-y-2.5 text-sm text-slate-700 pt-1">
               {[
-                "Licensed, background-verified multi-brand technicians & recovery operators",
-                "Zero-damage hydraulic tilt-bed flatbeds safe for luxury, AWD & EV cars",
-                "Upfront fixed estimates quoted before dispatch—zero hidden surcharges",
-                "Digital UPI/Card payments & GST invoices ready for insurance claims",
+                "Verified multi-brand mechanics & trained flatbed operators",
+                "Zero-damage hydraulic flatbeds safe for luxury, AWD & EV cars",
+                "Upfront fixed pricing before dispatch—zero hidden surcharges",
+                "Digital UPI/Card payments & GST invoices for insurance claims",
               ].map((pt) => (
                 <li key={pt} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#10b981] mt-0.5" />
+                  <Check className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
                   <span>{pt}</span>
                 </li>
               ))}
             </ul>
           </div>
-        </div>
 
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {[
-            {
-              icon: Truck,
-              title: "1,200+ Active Fleet",
-              desc: "Hydraulic flatbeds, wheel-lifts, cranes & mobile mechanic vans.",
-            },
-            {
-              icon: Globe,
-              title: "500+ Cities & NHs",
-              desc: "Unified Pan-India coverage across major metros and expressways.",
-            },
-            {
-              icon: Users,
-              title: "50,000+ Rescues",
-              desc: "Rated 4.9★ by daily commuters, highway travellers & fleet managers.",
-            },
-            {
-              icon: ShieldCheck,
-              title: "100% Insured Handling",
-              desc: "Soft-strap tie-downs, ECU surge protection & verified partner garages.",
-            },
-          ].map((card) => (
-            <div
-              key={card.title}
-              className="rounded-3xl bg-white border border-slate-200/90 p-6 shadow-xs"
-            >
-              <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#f4f6fa] text-[#ff5a00]">
-                <card.icon className="h-5 w-5" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                icon: Truck,
+                title: "1,200+ Active Fleet",
+                desc: "Hydraulic flatbeds, wheel-lifts, cranes & mobile mechanic vans.",
+              },
+              {
+                icon: Globe,
+                title: "500+ Cities & NHs",
+                desc: "Unified Pan-India coverage across major metros and expressways.",
+              },
+              {
+                icon: Users,
+                title: "50,000+ Rescues",
+                desc: "Rated 4.9★ by daily commuters, highway travellers & fleets.",
+              },
+              {
+                icon: ShieldCheck,
+                title: "100% Insured Handling",
+                desc: "Soft-strap tie-downs, ECU surge protection & vetted workshops.",
+              },
+            ].map((card) => (
+              <div
+                key={card.title}
+                className="rounded-xl bg-white border border-slate-200 p-5"
+              >
+                <card.icon className="h-5 w-5 text-orange-600 mb-3" />
+                <h3 className="text-base font-bold text-slate-900">
+                  {card.title}
+                </h3>
+                <p className="mt-1 text-xs sm:text-sm text-slate-600">
+                  {card.desc}
+                </p>
               </div>
-              <h3 className="text-lg font-bold text-[#0b0f17]">{card.title}</h3>
-              <p className="mt-1.5 text-sm text-slate-600">{card.desc}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 

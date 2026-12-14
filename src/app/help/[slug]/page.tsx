@@ -4,8 +4,8 @@ import { notFound } from "next/navigation";
 import {
   Phone,
   MessageCircle,
-  CheckCircle2,
-  ArrowUpRight,
+  Check,
+  ArrowRight,
   ShieldCheck,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
@@ -76,37 +76,37 @@ export default async function SeoLandingRoute({
       />
       <JsonLd data={faqSchema} />
 
-      <section className="bg-white bg-telemetry-grid pt-8 pb-16 border-b border-slate-200/80">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <section className="bg-white py-12 sm:py-16 border-b border-slate-200">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7 space-y-5">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#0b0f17] px-3.5 py-1.5 text-xs font-bold text-[#ffb800]">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              {page.eyebrow} · {page.etaBadge}
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-orange-600">
+              <ShieldCheck className="h-4 w-4" />
+              {page.etaBadge}
             </span>
-            <h1 className="text-3xl sm:text-5xl font-bold leading-tight text-[#0b0f17] tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight text-slate-900">
               {page.h1}
             </h1>
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+            <p className="text-base text-slate-600 leading-relaxed">
               {page.intro}
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <a
                 href={siteConfig.phoneHref}
-                className="signal-pulse inline-flex items-center justify-center gap-2 rounded-full bg-[#ff5a00] hover:bg-[#e65000] px-7 py-4 text-sm sm:text-base font-extrabold text-white shadow-lg transition"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-600 hover:bg-orange-700 px-6 py-3.5 text-sm font-semibold text-white transition"
               >
-                <Phone className="h-5 w-5 fill-current" />
+                <Phone className="h-4 w-4 fill-current" />
                 <span>Call {siteConfig.phoneDisplay}</span>
               </a>
               <a
                 href={siteConfig.getWhatsAppUrl(
-                  `Hi HighwayHelp, I found your "${page.keywordLabel}" page and need urgent assistance.`
+                  `Hi HighwayHelp, I need urgent assistance (${page.keywordLabel}).`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#10b981] hover:bg-[#059669] px-7 py-4 text-sm sm:text-base font-bold text-white transition"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-6 py-3.5 text-sm font-semibold text-white transition"
               >
-                <MessageCircle className="h-5 w-5 fill-current" />
-                <span>WhatsApp Live Pin</span>
+                <MessageCircle className="h-4 w-4" />
+                <span>WhatsApp Location</span>
               </a>
             </div>
           </div>
@@ -117,25 +117,27 @@ export default async function SeoLandingRoute({
         </div>
       </section>
 
-      <section className="bg-[#f4f6fa] py-16 border-b border-slate-200/80">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-6">
+      <section className="bg-slate-50 py-14 border-b border-slate-200">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 space-y-6">
           {page.sections.map((sec) => (
             <div
               key={sec.heading}
-              className="rounded-[28px] bg-white border border-slate-200/90 p-7 sm:p-8"
+              className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7"
             >
-              <h2 className="text-2xl font-bold text-[#0b0f17]">
+              <h2 className="text-xl font-bold text-slate-900">
                 {sec.heading}
               </h2>
-              <p className="mt-3 text-slate-600 leading-relaxed">{sec.body}</p>
+              <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                {sec.body}
+              </p>
               {sec.bullets && (
-                <ul className="mt-5 space-y-3">
+                <ul className="mt-4 space-y-2.5">
                   {sec.bullets.map((b) => (
                     <li
                       key={b}
-                      className="flex items-start gap-2.5 text-sm sm:text-base text-slate-700"
+                      className="flex items-start gap-2.5 text-sm text-slate-700"
                     >
-                      <CheckCircle2 className="h-5 w-5 shrink-0 text-[#10b981] mt-0.5" />
+                      <Check className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
                       <span>{b}</span>
                     </li>
                   ))}
@@ -147,9 +149,9 @@ export default async function SeoLandingRoute({
       </section>
 
       <section className="bg-white py-14">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 space-y-10">
           <div>
-            <h2 className="text-2xl font-bold text-[#0b0f17] mb-6">
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-6">
               Frequently Asked Questions
             </h2>
             <FaqAccordion items={page.faqs} />
@@ -157,18 +159,18 @@ export default async function SeoLandingRoute({
 
           {relatedServices.length > 0 && (
             <div className="pt-6 border-t border-slate-200">
-              <h3 className="text-base font-bold text-[#0b0f17] mb-4">
-                Related 24×7 Emergency Services
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+                Related Emergency Services
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {relatedServices.map((rs) => (
                   <Link
                     key={rs.slug}
                     href={`/services/${rs.slug}`}
-                    className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-[#f4f6fa]/60 hover:bg-white hover:border-[#ff5a00]/50 px-4 py-3.5 text-sm font-bold text-[#0b0f17] hover:text-[#ff5a00] transition"
+                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-orange-500 px-4 py-3 text-sm font-semibold text-slate-800 hover:text-orange-600 transition"
                   >
                     <span>{rs.title}</span>
-                    <ArrowUpRight className="h-4 w-4 text-slate-400 group-hover:text-[#ff5a00] shrink-0" />
+                    <ArrowRight className="h-4 w-4 text-slate-400 shrink-0" />
                   </Link>
                 ))}
               </div>
