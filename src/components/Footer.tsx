@@ -15,15 +15,15 @@ export function Footer() {
           <div className="lg:col-span-4 space-y-4">
             <Link
               href="/"
-              className="inline-block rounded-lg bg-white px-2.5 py-1.5"
+              className="inline-block rounded-xl bg-white px-3 py-2"
             >
-              <div className="relative h-9 w-32">
+              <div className="relative h-14 w-48 sm:h-16 sm:w-56 overflow-hidden">
                 <Image
                   src="/images/logo.jpg"
                   alt="HighwayHelp Logo"
                   fill
-                  sizes="128px"
-                  className="object-contain"
+                  sizes="(max-width: 640px) 192px, 224px"
+                  className="object-contain scale-105"
                 />
               </div>
             </Link>

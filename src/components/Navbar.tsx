@@ -24,21 +24,21 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 h-16 sm:h-[72px] sm:px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 h-20 sm:h-24 sm:px-6">
         {/* Brand Logo */}
         <Link
           href="/"
           className="flex items-center shrink-0 focus:outline-none"
           aria-label="HighwayHelp Home"
         >
-          <div className="relative h-10 w-32 sm:h-11 sm:w-36">
+          <div className="relative h-14 w-44 sm:h-20 sm:w-60 overflow-hidden">
             <Image
               src="/images/logo.jpg"
               alt="HighwayHelp 24x7 Pan-India Roadside Assistance Logo"
               fill
               priority
-              sizes="144px"
-              className="object-contain object-left"
+              sizes="(max-width: 640px) 176px, 240px"
+              className="object-contain object-left scale-110 origin-left"
             />
           </div>
         </Link>
